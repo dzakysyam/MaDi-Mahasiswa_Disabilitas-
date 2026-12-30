@@ -46,14 +46,14 @@ window.MaDiIcons = (function () {
       </svg>`;
   }
 
-  /** Crisp vector avatars (replaces generic emojis, matching Proposal Step 1) */
+  /** Crisp vector avatars strictly in Blue & Orange palette */
   function avatarSvg(avatarId) {
     const palettes = {
-      biru: { bg: '#EBF3FF', fg: '#1B4EF5', accent: '#60A5FA' },
-      hijau: { bg: '#ECFDF3', fg: '#067647', accent: '#34D399' },
-      oranye: { bg: '#FFF4E6', fg: '#C2410C', accent: '#FB923C' },
-      ungu: { bg: '#F4F1FF', fg: '#6941C6', accent: '#A78BFA' },
-      teal: { bg: '#ECFDFF', fg: '#0E7090', accent: '#22D3EE' }
+      biru: { bg: '#EEF4FF', fg: '#1B4EF5', accent: '#6B9BFF' },
+      biruTua: { bg: '#E6EEFF', fg: '#1538B8', accent: '#4D7FFF' },
+      oranye: { bg: '#FFF4E8', fg: '#FF7A00', accent: '#FFB35C' },
+      oranyeTua: { bg: '#FFEFE0', fg: '#C24900', accent: '#FF9429' },
+      slate: { bg: '#F1F5F9', fg: '#1E3A8A', accent: '#FF8C1A' }
     };
     const p = palettes[avatarId] || palettes.biru;
     return `
@@ -103,7 +103,8 @@ window.MaDiIcons = (function () {
     bell: `<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`,
     api: `<path d="M12 2c.6 3.5-2 5.5-2 8a4 4 0 0 0 8 0c0-3.2-2.2-5.4-3-8-.5 1.8-1.8 2.6-3 0z" fill="currentColor" stroke="none"/><path d="M12 22a7 7 0 0 1-7-7c0-3.5 2.4-6.3 5-9 .5 2 1.8 3.2 3 4 1.5-1.2 2.4-2.8 2.4-4.5 2.2 2.4 3.6 5.4 3.6 9.5a7 7 0 0 1-7 7z"/>`,
     bahasa: `<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,
-    teks: `<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>`
+    teks: `<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>`,
+    sidebar: `<rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/>`
   };
 
   function icon(name, size) {
@@ -172,12 +173,12 @@ window.MaDiIcons = (function () {
           <circle cx="140" cy="82" r="68" fill="#EEF4FF"/>
           <rect x="44" y="34" width="90" height="44" rx="14" fill="#FFFFFF" stroke="#1B4EF5" stroke-width="2.5"/>
           <text x="89" y="62" text-anchor="middle" fill="#1B4EF5" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800">A+</text>
-          <rect x="146" y="34" width="90" height="44" rx="14" fill="#0C111D" stroke="#FFD60A" stroke-width="2.5"/>
-          <text x="191" y="61" text-anchor="middle" fill="#FFD60A" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">KONTRAS</text>
+          <rect x="146" y="34" width="90" height="44" rx="14" fill="#0B1120" stroke="#FF8C1A" stroke-width="2.5"/>
+          <text x="191" y="61" text-anchor="middle" fill="#FFA024" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">KONTRAS</text>
           <rect x="44" y="90" width="192" height="42" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-          <circle cx="70" cy="111" r="11" fill="#067647"/>
+          <circle cx="70" cy="111" r="11" fill="#FF7A00"/>
           <polyline points="65 111 69 115 76 107" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="92" y="103" width="112" height="7" rx="3.5" fill="#101828"/>
+          <rect x="92" y="103" width="112" height="7" rx="3.5" fill="#0F172A"/>
           <rect x="92" y="116" width="76" height="6" rx="3" fill="#94A3B8"/>
         </svg>`;
     }
@@ -186,13 +187,13 @@ window.MaDiIcons = (function () {
         <circle cx="140" cy="82" r="68" fill="#EEF4FF"/>
         <rect x="46" y="28" width="188" height="32" rx="12" fill="#FFFFFF" stroke="#1B4EF5" stroke-width="2"/>
         <circle cx="66" cy="44" r="7" fill="#1B4EF5"/>
-        <rect x="82" y="40" width="118" height="8" rx="4" fill="#101828"/>
-        <rect x="46" y="68" width="188" height="32" rx="12" fill="#ECFDF3" stroke="#067647" stroke-width="2"/>
-        <circle cx="66" cy="84" r="7" fill="#067647"/>
-        <rect x="82" y="80" width="130" height="8" rx="4" fill="#067647"/>
-        <rect x="46" y="108" width="188" height="30" rx="12" fill="#FEF6DC" stroke="#F5B041" stroke-width="2"/>
-        <circle cx="66" cy="123" r="6.5" fill="#B54708"/>
-        <rect x="82" y="119" width="102" height="8" rx="4" fill="#8A3A06"/>
+        <rect x="82" y="40" width="118" height="8" rx="4" fill="#0F172A"/>
+        <rect x="46" y="68" width="188" height="32" rx="12" fill="#EEF4FF" stroke="#1B4EF5" stroke-width="2"/>
+        <circle cx="66" cy="84" r="7" fill="#1B4EF5"/>
+        <rect x="82" y="80" width="130" height="8" rx="4" fill="#1538B8"/>
+        <rect x="46" y="108" width="188" height="30" rx="12" fill="#FFF4E8" stroke="#FF7A00" stroke-width="2"/>
+        <circle cx="66" cy="123" r="6.5" fill="#FF7A00"/>
+        <rect x="82" y="119" width="102" height="8" rx="4" fill="#9A3B00"/>
       </svg>`;
   }
 

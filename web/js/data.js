@@ -22,10 +22,10 @@ window.MaDiData = (function () {
 
   const AVATAR_OPTIONS = [
     { id: 'biru', label: 'Biru' },
-    { id: 'hijau', label: 'Hijau' },
+    { id: 'biruTua', label: 'Biru Tua' },
     { id: 'oranye', label: 'Oranye' },
-    { id: 'ungu', label: 'Ungu' },
-    { id: 'teal', label: 'Teal' }
+    { id: 'oranyeTua', label: 'Oranye Tua' },
+    { id: 'slate', label: 'Kombinasi' }
   ];
 
   const BANTUAN_TAMBAHAN_LIST = [

@@ -2,7 +2,10 @@
 <html lang="id" data-mode="TERANG" data-kontras="STANDAR" data-ukuran="SEDANG" data-gerak="STANDAR" data-layout="STANDAR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#1B4EF5" />
   <title>MaDi: Pengumuman Kampus Ramah Aksesibilitas</title>
   <meta name="description" content="MaDi (Mahasiswa Disabilitas): pengumuman kampus ramah aksesibilitas, kartu 6 kolom, Easy Read, Cek Sumber, Baca Nyaring" />
   <link rel="icon" type="image/png" href="assets/logo-madi.png" />
@@ -34,15 +37,20 @@
 
   <div class="app-shell">
     <!-- Desktop Sidebar -->
-    <aside class="sidebar" aria-label="Menu utama">
+    <aside id="desktop-sidebar" class="sidebar" aria-label="Menu utama">
       <div class="sidebar-top">
-        <button type="button" class="brand-btn" data-nav="beranda" aria-label="MaDi, Kembali ke Beranda">
-          <span class="brand-logo-wrap" id="sidebar-logo"></span>
-          <span class="brand-text">
-            <span class="brand-name">MaDi</span>
-            <span class="brand-sub">Mahasiswa Disabilitas</span>
-          </span>
-        </button>
+        <div class="sidebar-head-row">
+          <button type="button" class="brand-btn" data-nav="beranda" aria-label="MaDi, Kembali ke Beranda">
+            <span class="brand-logo-wrap" id="sidebar-logo"></span>
+            <span class="brand-text">
+              <span class="brand-name">MaDi</span>
+              <span class="brand-sub">Mahasiswa Disabilitas</span>
+            </span>
+          </button>
+          <button type="button" id="sidebar-close-btn" class="sidebar-toggle-btn" aria-label="Tutup menu samping" aria-controls="desktop-sidebar" aria-expanded="true" title="Tutup menu (Ctrl+B)">
+            <span data-icon="sidebar" aria-hidden="true"></span>
+          </button>
+        </div>
 
         <nav class="sidebar-nav" aria-label="Navigasi utama">
           <button type="button" class="nav-item" data-nav="beranda" aria-current="page">
@@ -104,6 +112,10 @@
 
     <!-- Main Scrollable Viewport -->
     <main id="main-content" class="main-content" tabindex="-1">
+      <button type="button" id="sidebar-open-btn" class="sidebar-open-btn hidden" aria-label="Buka menu samping" aria-controls="desktop-sidebar" aria-expanded="false" title="Buka menu (Ctrl+B)">
+        <span data-icon="sidebar" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
       <div id="view-root" class="content-container"></div>
     </main>
 

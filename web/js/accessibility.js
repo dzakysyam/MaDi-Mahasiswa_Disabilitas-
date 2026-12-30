@@ -122,7 +122,7 @@ window.MaDiA11y = (function () {
       card: gelap ? (tinggi ? '#0F141F' : '#161B26') : redup ? '#F2F4F7' : '#FFFFFF',
       text: gelap ? (tinggi || sedang ? '#FFFFFF' : '#F5F5F6') : tinggi ? '#000000' : sedang ? '#050A14' : '#101828',
       muted: gelap ? (tinggi ? '#FFFFFF' : sedang ? '#E4E7EC' : '#CECFD2') : tinggi ? '#000000' : sedang ? '#2B3445' : '#526077',
-      primary: gelap ? (tinggi ? '#FFD60A' : '#528BFF') : tinggi ? '#0A1F8F' : sedang ? '#1740D6' : '#1B4EF5',
+      primary: gelap ? (tinggi ? '#FFA024' : '#528BFF') : tinggi ? '#0A1F8F' : sedang ? '#153ED0' : '#1B4EF5',
       onPrimary: gelap ? (tinggi ? '#000000' : '#0C111D') : '#FFFFFF',
       border: gelap ? (tinggi ? '#FFFFFF' : '#475467') : tinggi ? '#000000' : sedang ? '#667085' : '#E2E8F0',
       borderW: tinggi ? 2 : sedang ? 1.5 : 1

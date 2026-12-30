@@ -70,13 +70,6 @@
     return tags;
   }
 
-  function themeSummary(p) {
-    const u = { KECIL: 'Kecil', SEDANG: 'Sedang', BESAR: 'Besar' }[p.ukuranTeks] || 'Sedang';
-    const k = { STANDAR: 'Standar', SEDANG: 'Sedang', TINGGI: 'Tinggi' }[p.kontras] || 'Standar';
-    const m = { TERANG: 'Terang', REDUP: 'Redup', GELAP: 'Gelap' }[p.mode] || 'Terang';
-    return `Teks ${u} · Kontras ${k} · Mode ${m}`;
-  }
-
   // ==================== SHELL & NAVIGATION ====================
   function initShell() {
     document.getElementById('sidebar-logo').innerHTML = logoSvg(true);
@@ -110,8 +103,53 @@
       A11y.notify(`Mode layar: ${p.mode.toLowerCase()}`, 'ok', false);
     });
 
+    // Sidebar collapse/expand toggle (persisted)
+    initSidebarToggle();
+
     A11y.bindTtsBar();
     bindKeyboardShortcuts();
+  }
+
+  function applySidebarState(closed) {
+    const shell = document.querySelector('.app-shell');
+    const sidebar = document.getElementById('desktop-sidebar');
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    const openBtn = document.getElementById('sidebar-open-btn');
+    if (!shell || !sidebar) return;
+    shell.classList.toggle('sidebar-closed', closed);
+    sidebar.setAttribute('aria-hidden', closed ? 'true' : 'false');
+    sidebar.inert = closed;
+    if (closeBtn) closeBtn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    if (openBtn) {
+      openBtn.classList.toggle('hidden', !closed);
+      openBtn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    }
+    try { localStorage.setItem('madi_web_sidebar_closed', closed ? '1' : '0'); } catch (e) {}
+  }
+
+  function toggleSidebar() {
+    const shell = document.querySelector('.app-shell');
+    if (!shell) return;
+    const willClose = !shell.classList.contains('sidebar-closed');
+    applySidebarState(willClose);
+    A11y.announce(willClose ? 'Menu samping ditutup' : 'Menu samping dibuka', false);
+    if (willClose) {
+      const openBtn = document.getElementById('sidebar-open-btn');
+      if (openBtn) openBtn.focus();
+    } else {
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      if (closeBtn) closeBtn.focus();
+    }
+  }
+
+  function initSidebarToggle() {
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    const openBtn = document.getElementById('sidebar-open-btn');
+    if (closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+    if (openBtn) openBtn.addEventListener('click', toggleSidebar);
+    let savedClosed = false;
+    try { savedClosed = localStorage.getItem('madi_web_sidebar_closed') === '1'; } catch (e) {}
+    applySidebarState(savedClosed);
   }
 
   function updateSidebarProfile() {
@@ -124,10 +162,9 @@
         <span class="avatar-circle" style="width:38px;height:38px;">${avatarSvg(p.avatar)}</span>
         <div style="min-width:0;">
           <div style="font-weight:800;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.nama)}</div>
-          <div class="muted-text" style="font-size:0.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(tags.length ? tags.join(', ') : 'Tampilan standar')}</div>
+          <div class="muted-text" style="font-size:0.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(tags.length ? tags.join(', ') : 'Profil aktif')}</div>
         </div>
       </div>
-      <div class="muted-text" style="font-size:0.76rem;">${esc(themeSummary(p))}</div>
       <div style="display:flex;gap:6px;">
         <button type="button" class="btn btn-tonal btn-sm" id="sb-size" style="flex:1;min-height:40px;padding:6px 8px;font-size:0.8rem;">
           ${p.ukuranTeks === 'BESAR' ? 'Teks Besar' : p.ukuranTeks === 'KECIL' ? 'Teks Kecil' : 'Teks Sedang'}
@@ -199,6 +236,7 @@
       else if (key === '4') { e.preventDefault(); navigate('bantuan'); }
       else if (key === '5') { e.preventDefault(); navigate('riwayat'); }
       else if (key === '6') { e.preventDefault(); navigate('profil'); }
+      else if (key === 'b') { e.preventDefault(); toggleSidebar(); }
       else if (key === 'n') { e.preventDefault(); navigate('form', { editId: null, draftForm: null }); }
       else if (key === 'f') {
         e.preventDefault();
@@ -269,29 +307,45 @@
           </button>
         </div>
 
-        <!-- User & Activity Streak Card (Proposal Page 29 Home) -->
-        <div class="home-user-card">
-          <div class="home-user-top">
-            <div class="home-user-left">
-              <span class="avatar-circle">${avatarSvg(p.avatar)}</span>
-              <div>
-                <div style="font-weight:800;font-size:1.02rem;">${esc(p.nama)}</div>
-                <div class="muted-text" style="font-size:0.84rem;">${esc(p.kampus || 'Universitas Gunadarma')}</div>
+        <!-- Top Dashboard Row: User Streak + Preferensi side-by-side on Desktop -->
+        <div class="desktop-split">
+          <div class="home-user-card">
+            <div class="home-user-top">
+              <div class="home-user-left">
+                <span class="avatar-circle">${avatarSvg(p.avatar)}</span>
+                <div>
+                  <div style="font-weight:800;font-size:1.02rem;">${esc(p.nama)}</div>
+                  <div class="muted-text" style="font-size:0.84rem;">${esc(p.kampus || 'Universitas Gunadarma')}</div>
+                </div>
               </div>
+              <button type="button" class="btn btn-tonal btn-sm" id="home-go-profil" aria-label="Buka profil">
+                Profil ${icon('chevron', 16)}
+              </button>
             </div>
-            <button type="button" class="btn btn-tonal btn-sm" id="home-go-profil" aria-label="Buka profil">
-              Profil ${icon('chevron', 16)}
-            </button>
+
+            <div class="streak-row" aria-label="Aktivitas membaca mandiri ${streak} hari">
+              <span class="streak-pill">Aktif</span>
+              <div class="streak-flames" aria-hidden="true">
+                ${[1, 2, 3, 4, 5, 6, 7]
+                  .map((d) => `<span class="flame-dot ${d <= streak ? 'lit' : ''}">${icon('api', 14)}</span>`)
+                  .join('')}
+              </div>
+              <span style="font-size:0.84rem;font-weight:700;color:var(--muted);">${streak} hari</span>
+            </div>
           </div>
 
-          <div class="streak-row" aria-label="Aktivitas membaca mandiri ${streak} hari">
-            <span class="streak-pill">Aktif</span>
-            <div class="streak-flames" aria-hidden="true">
-              ${[1, 2, 3, 4, 5, 6, 7]
-                .map((d) => `<span class="flame-dot ${d <= streak ? 'lit' : ''}">${icon('api', 14)}</span>`)
-                .join('')}
+          <div class="card stack" style="justify-content:space-between;">
+            <div>
+              <h2 class="section-title">Sesuai preferensimu</h2>
+              <p class="section-sub">${esc(activeProfileBadges(p).length ? 'Kebutuhan aktif: ' + activeProfileBadges(p).join(', ') : 'Bisa diubah kapan saja')}</p>
             </div>
-            <span style="font-size:0.84rem;font-weight:700;color:var(--muted);">${streak} hari</span>
+            <button type="button" class="btn btn-tonal btn-full" id="home-edit-pref">
+              Ubah preferensi
+            </button>
+            <div class="muted-text" style="font-size:0.84rem;display:flex;align-items:center;gap:6px;">
+              ${icon('kalender', 15)}
+              <span>Pengingat H-1 sebelum tenggat · ${p.pengingatH1 ? 'aktif' : 'nonaktif'}</span>
+            </div>
           </div>
         </div>
 
@@ -302,12 +356,12 @@
           <input id="home-search-input" type="search" class="text-input" placeholder="Cari informasi kampus" />
         </form>
 
-        <!-- Akses Cepat (4 Category Cards matching Proposal Home) -->
+        <!-- Akses Cepat (4 Category Cards) -->
         <div>
           <div class="section-head" style="margin-top:4px;">
             <div>
               <h2 class="section-title">Akses Cepat</h2>
-              <p class="section-sub">${esc(themeSummary(p))} · bisa diubah kapan saja</p>
+              <p class="section-sub">Pilih kategori layanan kampus</p>
             </div>
           </div>
           <div class="grid-4">
@@ -329,55 +383,41 @@
           </div>
         </div>
 
-        <!-- Sesuai Preferensimu Card (Proposal Page 29 Home) -->
-        <div class="card stack">
+        <!-- Bottom Dashboard Split: Tenggat Terdekat + Info Kampus side-by-side on Desktop -->
+        <div class="desktop-split">
           <div>
-            <h2 class="section-title">Sesuai preferensimu</h2>
-            <p class="section-sub">${esc(activeProfileBadges(p).length ? 'Kebutuhan aktif: ' + activeProfileBadges(p).join(', ') : 'Tampilan standar')} · bisa diubah kapan saja</p>
-          </div>
-          <button type="button" class="btn btn-tonal btn-full" id="home-edit-pref">
-            Ubah preferensi
-          </button>
-          <div class="muted-text" style="font-size:0.84rem;display:flex;align-items:center;gap:6px;">
-            ${icon('kalender', 15)}
-            <span>Pengingat H-1 sebelum tenggat · ${p.pengingatH1 ? 'aktif' : 'nonaktif'}</span>
-          </div>
-        </div>
-
-        <!-- Tenggat Terdekat -->
-        <div>
-          <div class="section-head" style="margin-top:4px;">
-            <div>
-              <h2 class="section-title">Tenggat Terdekat</h2>
-              <p class="section-sub">Pengumuman yang perlu segera kamu tindak lanjuti</p>
+            <div class="section-head" style="margin-top:4px;">
+              <div>
+                <h2 class="section-title">Tenggat Terdekat</h2>
+                <p class="section-sub">Pengumuman yang perlu segera ditindaklanjuti</p>
+              </div>
+            </div>
+            <div class="stack">
+              ${
+                tenggatList.length
+                  ? tenggatList.map((it) => renderHistoryCard(it.pengumuman)).join('')
+                  : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada tenggat mendatang</p></div>`
+              }
             </div>
           </div>
-          <div class="stack">
-            ${
-              tenggatList.length
-                ? tenggatList.map((it) => renderHistoryCard(it.pengumuman)).join('')
-                : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada tenggat mendatang</p></div>`
-            }
-          </div>
-        </div>
 
-        <!-- Info Kampus / Pengumuman Terbaru -->
-        <div>
-          <div class="section-head" style="margin-top:4px;">
-            <div>
-              <h2 class="section-title">Info Kampus</h2>
-              <p class="section-sub">Pengumuman untuk kegiatan kuliahmu</p>
+          <div>
+            <div class="section-head" style="margin-top:4px;">
+              <div>
+                <h2 class="section-title">Info Kampus</h2>
+                <p class="section-sub">Pengumuman untuk kegiatan kuliahmu</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="home-all-history">
+                Lihat semua (${semua.length})
+              </button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="home-all-history">
-              Lihat semua (${semua.length})
-            </button>
-          </div>
-          <div class="stack">
-            ${
-              semua.length
-                ? semua.slice(0, 3).map(renderHistoryCard).join('')
-                : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada pengumuman, mulai lewat MaDi Hub</p></div>`
-            }
+            <div class="stack">
+              ${
+                semua.length
+                  ? semua.slice(0, 3).map(renderHistoryCard).join('')
+                  : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada pengumuman, mulai lewat MaDi Hub</p></div>`
+              }
+            </div>
           </div>
         </div>
       </section>
@@ -471,7 +511,7 @@
         <!-- Baca & pahami -->
         <div>
           <h2 class="section-title" style="margin-bottom:10px;">Baca &amp; pahami</h2>
-          <div class="stack">
+          <div class="grid-cards">
             ${
               guides.length
                 ? guides
@@ -588,8 +628,8 @@
           <p class="page-subtitle">Pilih foto, dokumen, video, atau teks untuk diringkas</p>
         </div>
 
-        <!-- Exact 2x2 Pastel Cards -->
-        <div class="grid-2">
+        <!-- 4 Tool Cards (4-col wide desktop, 2x2 tablet/mobile) -->
+        <div class="grid-4">
           <button type="button" class="hub-tool-card scan" data-open-tool="scan">
             <span class="hub-tool-icon">${icon('kamera', 26)}</span>
             <h2 class="hub-tool-title">MaDiScan</h2>
@@ -1337,7 +1377,7 @@
           }
         </div>
 
-        <div class="stack">
+        <div class="grid-cards">
           ${
             list.length
               ? list.map(renderHistoryCard).join('')
@@ -1408,9 +1448,8 @@
           <h1 id="detail-title" class="page-title" style="margin-top:8px;">${esc(p.judul)}</h1>
         </div>
 
-        <!-- Exact Soft-Blue Quick Reading Box from Proposal Page 29 & 30 Result Screens! -->
         <div class="result-reading-box" role="region" aria-label="Pilihan tampilan dan baca nyaring">
-          <span class="result-reading-label">${esc(themeSummary(pengguna))} · bisa diubah kapan saja</span>
+          <span class="result-reading-label">Pilihan baca cepat · bisa diubah kapan saja</span>
           <button type="button" class="btn btn-primary btn-full" id="det-speak-all">
             ${icon('suara', 19)} Audio demo: baca teks
           </button>
@@ -1474,10 +1513,9 @@
             : ''
         }
 
-        <!-- 6 Fixed Fields (Proposal Table 4 + MaDi DetailPanel) -->
         <div>
           <h2 class="section-title" style="margin-bottom:12px;">Kartu Informasi (6 Kolom Tetap)</h2>
-          <div class="stack">
+          <div class="grid-2 stack-mobile">
             ${Data.KOLOM_DEFINISI.map((def) => {
               const col = (p.kolom || []).find((c) => c.jenis === def.jenis) || { jenis: def.jenis, isi: '', kutipanSumber: '', status: 'TIDAK_DISEBUTKAN' };
               const isMissing = col.status === 'TIDAK_DISEBUTKAN' || !col.isi;
@@ -1830,7 +1868,7 @@
           <div class="profile-menu-group">
             <button type="button" class="profile-menu-row" data-prof-go="baca-nyaman">
               <span class="profile-menu-left"><span class="profile-menu-icon">${icon('teks', 18)}</span><span>Tampilan dan ukuran teks</span></span>
-              <span class="muted-text" style="font-size:0.82rem;display:flex;align-items:center;gap:4px;">${esc(themeSummary(p))} ${icon('chevron', 17)}</span>
+              <span class="muted-text">${icon('chevron', 17)}</span>
             </button>
             <button type="button" class="profile-menu-row" data-prof-go="pengaturan-lengkap">
               <span class="profile-menu-left"><span class="profile-menu-icon">${icon('mata', 18)}</span><span>Preferensi membaca &amp; kebutuhan bantuan</span></span>
@@ -2082,6 +2120,7 @@
               <div class="shortcut-item"><kbd>Ctrl+1 ... Ctrl+6</kbd><p>Beranda, Jelajahi, Hub, Bantuan, Riwayat, Profil</p></div>
               <div class="shortcut-item"><kbd>Ctrl+N</kbd><p>Tambah pengumuman baru</p></div>
               <div class="shortcut-item"><kbd>Ctrl+F</kbd><p>Cari di Riwayat MaDi</p></div>
+              <div class="shortcut-item"><kbd>Ctrl+B</kbd><p>Tutup atau buka menu samping</p></div>
               <div class="shortcut-item"><kbd>Esc</kbd><p>Tutup modal atau kembali</p></div>
             </div>
           </div>
@@ -2386,7 +2425,6 @@
         <div class="card card-tint stack">
           <strong style="color:var(--tint-text);">Ringkasan preferensimu</strong>
           <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;">${icon('cek', 16)} Kebutuhan akses tersimpan tanpa menyebut diagnosis</div>
-          <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;">${icon('cek', 16)} ${esc(themeSummary(d))}</div>
           <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;">${icon('cek', 16)} Dukungan: ${esc(tags.length ? tags.join(', ') : 'Standar')}</div>
         </div>
         <div style="margin-top:14px;">
