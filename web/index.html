@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" data-mode="TERANG" data-kontras="STANDAR" data-ukuran="SEDANG" data-gerak="STANDAR" data-layout="STANDAR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksara / MaDi: Pengumuman Kampus Ramah Aksesibilitas</title>
+  <meta name="description" content="Aksara MaDi: pengumuman kampus ramah aksesibilitas, kartu 6 kolom, Easy Read, Cek Sumber, Baca Nyaring" />
+  <link rel="icon" type="image/png" href="assets/logo-madi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+  <div id="visual-flash" class="visual-flash" aria-hidden="true"></div>
+  <div id="sr-live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Floating TTS bar -->
+  <div id="tts-bar" class="tts-bar hidden" role="region" aria-label="Pemutar baca nyaring">
+    <div class="tts-bar-inner">
+      <div class="tts-bar-info">
+        <span class="tts-dot" aria-hidden="true"></span>
+        <span id="tts-status-text" class="tts-status-text">Sedang membacakan</span>
+      </div>
+      <div class="tts-bar-actions">
+        <button type="button" id="tts-pause-btn" class="btn btn-tonal btn-sm" aria-label="Jeda atau lanjutkan baca nyaring">Jeda</button>
+        <button type="button" id="tts-stop-btn" class="btn btn-danger btn-sm" aria-label="Hentikan baca nyaring">Hentikan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar (responsive desktop counterpart of AKSARA 5-tab architecture) -->
+    <aside class="sidebar" aria-label="Menu utama">
+      <div class="sidebar-top">
+        <button type="button" class="brand-btn" data-nav="beranda" aria-label="Aksara MaDi, Kembali ke Beranda">
+          <span class="brand-logo-wrap" id="sidebar-logo"></span>
+          <span class="brand-text">
+            <span class="brand-name">Aksara</span>
+            <span class="brand-sub">MaDi · Info kampus ramah akses</span>
+          </span>
+        </button>
+
+        <nav class="sidebar-nav" aria-label="Navigasi utama">
+          <button type="button" class="nav-item" data-nav="beranda" aria-current="page">
+            <span class="nav-icon" data-icon="beranda" aria-hidden="true"></span>
+            <span class="nav-label">Beranda</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+1</kbd>
+          </button>
+          <button type="button" class="nav-item" data-nav="jelajahi">
+            <span class="nav-icon" data-icon="jelajahi" aria-hidden="true"></span>
+            <span class="nav-label">Jelajahi</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+2</kbd>
+          </button>
+          <button type="button" class="nav-item nav-item-hub" data-nav="hub">
+            <span class="nav-icon" data-icon="tambah" aria-hidden="true"></span>
+            <span class="nav-label">Aksara Hub</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+3</kbd>
+          </button>
+          <button type="button" class="nav-item" data-nav="bantuan">
+            <span class="nav-icon" data-icon="pesan" aria-hidden="true"></span>
+            <span class="nav-label">Bantuan</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+4</kbd>
+          </button>
+          <button type="button" class="nav-item" data-nav="riwayat">
+            <span class="nav-icon" data-icon="riwayat" aria-hidden="true"></span>
+            <span class="nav-label">Riwayat</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+5</kbd>
+          </button>
+          <button type="button" class="nav-item" data-nav="profil">
+            <span class="nav-icon" data-icon="profil" aria-hidden="true"></span>
+            <span class="nav-label">Profil</span>
+            <kbd class="nav-kbd" aria-hidden="true">Ctrl+6</kbd>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-profile-card" id="sidebar-profile-summary"></div>
+      </div>
+    </aside>
+
+    <!-- Mobile & Tablet Top Bar (matches Proposal Home top bar) -->
+    <header class="mobile-header">
+      <button type="button" class="brand-btn compact" data-nav="beranda" aria-label="Aksara, Beranda">
+        <span class="brand-logo-wrap small" id="mobile-logo"></span>
+        <span class="brand-text">
+          <span class="brand-name">Aksara</span>
+          <span class="brand-sub">Info kampus, lebih mudah diakses</span>
+        </span>
+      </button>
+      <div class="mobile-header-actions">
+        <button type="button" id="quick-size-btn" class="icon-pill-btn" aria-label="Ubah ukuran teks cepat" title="Ubah ukuran teks">
+          <span>A+</span>
+        </button>
+        <button type="button" id="quick-mode-btn" class="icon-pill-btn" aria-label="Ganti mode tampilan Terang, Redup, atau Gelap" title="Ganti mode tampilan">
+          <span data-icon="mode" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="view-root" class="content-container"></div>
+    </main>
+
+    <!-- Mobile & Tablet Solid Royal-Blue Bottom Navigation Bar (exact match to Proposal Page 29!) -->
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      <button type="button" class="bottom-nav-item" data-nav="beranda">
+        <span class="nav-icon" data-icon="beranda" aria-hidden="true"></span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="jelajahi">
+        <span class="nav-icon" data-icon="jelajahi" aria-hidden="true"></span>
+        <span>Jelajahi</span>
+      </button>
+      <button type="button" class="bottom-nav-fab" data-nav="hub" aria-label="Buka Aksara Hub untuk menambah pengumuman">
+        <span class="fab-circle" aria-hidden="true">
+          <span data-icon="tambah"></span>
+        </span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="bantuan">
+        <span class="nav-icon" data-icon="pesan" aria-hidden="true"></span>
+        <span>Bantuan</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="profil">
+        <span class="nav-icon" data-icon="profil" aria-hidden="true"></span>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Accessible Modal Container -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
