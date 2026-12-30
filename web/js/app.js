@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AKSARA / MaDi Responsive Web Application Controller
+   MaDi Responsive Web Application Controller
    1-to-1 Faithful Match to Proposal STACK 2026 Appendix 7 + MaDi CRUD
    Zero em-dashes, WCAG 2.2 AA accessible, responsive Desktop/Tablet/Mobile
    ========================================================================== */
@@ -43,14 +43,14 @@
   }
 
   function asalInfo(asalId) {
-    return Data.ASAL_LIST.find((a) => a.id === asalId) || { id: 'TEKS', label: 'AksaTeks · Teks tempelan', singkat: 'Teks' };
+    return Data.ASAL_LIST.find((a) => a.id === asalId) || { id: 'TEKS', label: 'MaDiTeks · Teks tempelan', singkat: 'Teks' };
   }
 
   function resultHeadingByAsal(asalId) {
-    if (asalId === 'INSTAGRAM') return 'Hasil AksaScan';
-    if (asalId === 'PDF') return 'Hasil AksaDocs';
-    if (asalId === 'AUDIO_VIDEO') return 'Hasil AksaView';
-    return 'Hasil AksaTeks';
+    if (asalId === 'INSTAGRAM') return 'Hasil MaDiScan';
+    if (asalId === 'PDF') return 'Hasil MaDiDocs';
+    if (asalId === 'AUDIO_VIDEO') return 'Hasil MaDiView';
+    return 'Hasil MaDiTeks';
   }
 
   function historyCtaByAsal(p) {
@@ -376,7 +376,7 @@
             ${
               semua.length
                 ? semua.slice(0, 3).map(renderHistoryCard).join('')
-                : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada pengumuman, mulai lewat Aksara Hub</p></div>`
+                : `<div class="card"><p class="muted-text" style="margin:0;">Belum ada pengumuman, mulai lewat MaDi Hub</p></div>`
             }
           </div>
         </div>
@@ -441,12 +441,12 @@
           <div class="grid-2">
             <button type="button" class="hub-tool-card scan" style="min-height:132px;" id="exp-go-hub">
               <span class="hub-tool-icon">${icon('unggah', 24)}</span>
-              <strong style="font-size:1rem;color:var(--text);">Unggah Aksara</strong>
+              <strong style="font-size:1rem;color:var(--text);">Unggah MaDi</strong>
               <span class="muted-text" style="font-size:0.84rem;">Foto, dokumen, atau video</span>
             </button>
             <button type="button" class="hub-tool-card teks" style="min-height:132px;" id="exp-go-teks">
               <span class="hub-tool-icon">${icon('sumber', 24)}</span>
-              <strong style="font-size:1rem;color:var(--text);">AksaTeks</strong>
+              <strong style="font-size:1rem;color:var(--text);">MaDiTeks</strong>
               <span class="muted-text" style="font-size:0.84rem;">Tempel &amp; ringkas teks</span>
             </button>
           </div>
@@ -579,41 +579,41 @@
     });
   }
 
-  // ==================== VIEW 3: AKSARA HUB (Proposal Page 29 Hub) ====================
+  // ==================== VIEW 3: MADI HUB ====================
   function renderHub(root) {
     root.innerHTML = `
       <section aria-labelledby="hub-title" class="stack-lg">
         <div>
-          <h1 id="hub-title" class="page-title">Aksara Hub</h1>
+          <h1 id="hub-title" class="page-title">MaDi Hub</h1>
           <p class="page-subtitle">Pilih foto, dokumen, video, atau teks untuk diringkas</p>
         </div>
 
-        <!-- Exact 2x2 Pastel Cards from Proposal Page 29 -->
+        <!-- Exact 2x2 Pastel Cards -->
         <div class="grid-2">
           <button type="button" class="hub-tool-card scan" data-open-tool="scan">
             <span class="hub-tool-icon">${icon('kamera', 26)}</span>
-            <h2 class="hub-tool-title">AksaScan</h2>
+            <h2 class="hub-tool-title">MaDiScan</h2>
             <p class="hub-tool-desc">Foto poster jadi teks yang bisa dibaca</p>
             <span class="hub-tool-cta">Pindai poster ${icon('kamera', 15)}</span>
           </button>
 
           <button type="button" class="hub-tool-card docs" data-open-tool="docs">
             <span class="hub-tool-icon">${icon('buku', 26)}</span>
-            <h2 class="hub-tool-title">AksaDocs</h2>
+            <h2 class="hub-tool-title">MaDiDocs</h2>
             <p class="hub-tool-desc">Temukan inti dan syarat dalam dokumen</p>
             <span class="hub-tool-cta">Ringkas dokumen ${icon('sumber', 15)}</span>
           </button>
 
           <button type="button" class="hub-tool-card view" data-open-tool="view">
             <span class="hub-tool-icon">${icon('video', 26)}</span>
-            <h2 class="hub-tool-title">AksaView</h2>
+            <h2 class="hub-tool-title">MaDiView</h2>
             <p class="hub-tool-desc">Baca isi video dan voice note lewat transkrip dan ringkasan</p>
             <span class="hub-tool-cta">Pilih video ${icon('video', 15)}</span>
           </button>
 
           <button type="button" class="hub-tool-card teks" data-open-tool="teks">
             <span class="hub-tool-icon">${icon('sumber', 26)}</span>
-            <h2 class="hub-tool-title">AksaTeks</h2>
+            <h2 class="hub-tool-title">MaDiTeks</h2>
             <p class="hub-tool-desc">Ringkas pengumuman dari grup kampus</p>
             <span class="hub-tool-cta">Tempel teks ${icon('ubah', 15)}</span>
           </button>
@@ -646,15 +646,15 @@
 
   // ==================== HUB TOOLS ====================
   function renderHubTool(root) {
-    if (state.hubTool === 'scan') return renderAksaScan(root);
-    if (state.hubTool === 'docs') return renderAksaDocs(root);
-    if (state.hubTool === 'teks') return renderAksaTeks(root);
-    if (state.hubTool === 'view') return renderAksaView(root);
+    if (state.hubTool === 'scan') return renderMaDiScan(root);
+    if (state.hubTool === 'docs') return renderMaDiDocs(root);
+    if (state.hubTool === 'teks') return renderMaDiTeks(root);
+    if (state.hubTool === 'view') return renderMaDiView(root);
     navigate('hub');
   }
 
-  // ---- AksaScan (Proposal Page 29: Pindai poster kampus + Periksa sebelum digunakan) ----
-  function renderAksaScan(root) {
+  // ---- MaDiScan ----
+  function renderMaDiScan(root) {
     const draft = state.scanDraft;
     root.innerHTML = `
       <section aria-labelledby="scan-title" class="stack-lg">
@@ -710,7 +710,7 @@
           })),
           pengingat: []
         };
-        renderAksaScan(root);
+        renderMaDiScan(root);
       });
 
       root.querySelector('#scan-file-input').addEventListener('change', (e) => {
@@ -729,7 +729,7 @@
                 judul: file.name.replace(/\.[^.]+$/, '')
               });
               state.scanDraft = Object.assign({ previewUrl: dataUrl, asal: 'INSTAGRAM', unreadableNote: '' }, res);
-              renderAksaScan(root);
+              renderMaDiScan(root);
               return;
             } catch (err) {
               A11y.notify(err.message, 'warn', false);
@@ -746,7 +746,7 @@
             kolom: Data.KOLOM_DEFINISI.map((d) => ({ jenis: d.jenis, isi: '', kutipanSumber: '' })),
             pengingat: []
           };
-          renderAksaScan(root);
+          renderMaDiScan(root);
         };
         reader.readAsDataURL(file);
       });
@@ -831,14 +831,14 @@
       if (!draft.teksAsli) { A11y.notify('Masukkan teks hasil pindai dulu', 'warn', false); return; }
       const p = Parser.ekstrakLokal(draft.teksAsli, draft.judul);
       Object.assign(draft, p, { unreadableNote: '' });
-      renderAksaScan(root);
+      renderMaDiScan(root);
     });
     root.querySelector('#scan-save').addEventListener('click', () => {
       sync();
       try {
         const saved = Store.savePengumuman(draft);
         state.scanDraft = null;
-        A11y.notify('Hasil AksaScan siap dibaca', 'ok', true);
+        A11y.notify('Hasil MaDiScan siap dibaca', 'ok', true);
         navigate('detail', { detailId: saved.id });
       } catch (err) { A11y.notify(err.message, 'warn', false); }
     });
@@ -848,12 +848,12 @@
     });
     root.querySelector('#scan-retake').addEventListener('click', () => {
       state.scanDraft = null;
-      renderAksaScan(root);
+      renderMaDiScan(root);
     });
   }
 
-  // ---- AksaDocs (Proposal Page 29: Choose a document -> Document selected -> Result) ----
-  function renderAksaDocs(root) {
+  // ---- MaDiDocs ----
+  function renderMaDiDocs(root) {
     const draft = state.docsDraft;
     root.innerHTML = `
       <section aria-labelledby="docs-title" class="stack-lg">
@@ -913,7 +913,7 @@
       root.querySelector('#docs-sample').addEventListener('click', () => {
         const s = Data.SAMPLE_HUB.docsPdf;
         state.docsDraft = Object.assign({}, s);
-        renderAksaDocs(root);
+        renderMaDiDocs(root);
       });
       root.querySelector('#docs-file').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
@@ -927,12 +927,12 @@
           asal: 'PDF'
         };
         if (!text) A11y.notify('PDF gambar, tempel teks atau aktifkan Gemini API', 'warn', false);
-        renderAksaDocs(root);
+        renderMaDiDocs(root);
       });
     } else {
       root.querySelector('#docs-change').addEventListener('click', () => {
         state.docsDraft = null;
-        renderAksaDocs(root);
+        renderMaDiDocs(root);
       });
       root.querySelector('#docs-run').addEventListener('click', async () => {
         const text = root.querySelector('#docs-text').value.trim();
@@ -945,14 +945,14 @@
         if (draft.ringkasanSederhana && text === draft.teksAsli) parsed.ringkasanSederhana = draft.ringkasanSederhana;
         const saved = Store.savePengumuman(parsed);
         state.docsDraft = null;
-        A11y.notify('Hasil AksaDocs siap dibaca', 'ok', true);
+        A11y.notify('Hasil MaDiDocs siap dibaca', 'ok', true);
         navigate('detail', { detailId: saved.id });
       });
     }
   }
 
-  // ---- AksaTeks (Proposal Page 30: Paste text -> Text added -> Text result) ----
-  function renderAksaTeks(root) {
+  // ---- MaDiTeks ----
+  function renderMaDiTeks(root) {
     root.innerHTML = `
       <section aria-labelledby="teks-title" class="stack-lg">
         <div><button type="button" class="btn btn-outline btn-sm" id="teks-back">${icon('kembali', 17)} Kembali ke Hub</button></div>
@@ -1015,7 +1015,7 @@
       if (openForm) navigate('form', { editId: null, draftForm: parsed });
       else {
         const saved = Store.savePengumuman(parsed);
-        A11y.notify('Hasil AksaTeks siap dibaca', 'ok', true);
+        A11y.notify('Hasil MaDiTeks siap dibaca', 'ok', true);
         navigate('detail', { detailId: saved.id });
       }
     }
@@ -1024,8 +1024,8 @@
     root.querySelector('#at-review').addEventListener('click', () => processTeks(true));
   }
 
-  // ---- AksaView (Proposal Page 30: Timestamped Transcript + Voice Note example) ----
-  function renderAksaView(root) {
+  // ---- MaDiView ----
+  function renderMaDiView(root) {
     const sample = Data.SAMPLE_HUB.viewVideo;
     const isVoice = state.viewTab === 'voicenote';
     const q = state.viewTranscriptSearch.trim().toLowerCase();
@@ -1092,11 +1092,11 @@
     `;
 
     root.querySelector('#view-back').addEventListener('click', () => navigate('hub'));
-    root.querySelector('#tab-video').addEventListener('click', () => { state.viewTab = 'video'; renderAksaView(root); });
-    root.querySelector('#tab-voice').addEventListener('click', () => { state.viewTab = 'voicenote'; renderAksaView(root); });
+    root.querySelector('#tab-video').addEventListener('click', () => { state.viewTab = 'video'; renderMaDiView(root); });
+    root.querySelector('#tab-voice').addEventListener('click', () => { state.viewTab = 'voicenote'; renderMaDiView(root); });
     root.querySelector('#av-search').addEventListener('input', (e) => {
       state.viewTranscriptSearch = e.target.value;
-      renderAksaView(root);
+      renderMaDiView(root);
       const inp = document.getElementById('av-search');
       if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
@@ -1114,7 +1114,7 @@
       parsed.kategoriId = 2;
       parsed.transkrip = src;
       const saved = Store.savePengumuman(parsed);
-      A11y.notify('Hasil AksaView tersimpan', 'ok', true);
+      A11y.notify('Hasil MaDiView tersimpan', 'ok', true);
       navigate('detail', { detailId: saved.id });
     });
   }
@@ -1206,7 +1206,7 @@
                     const r = m.reply;
                     return `
                       <div class="chat-bubble-bot">
-                        <span class="chat-bot-tag">AKSARA · Versi mudah dibaca</span>
+                        <span class="chat-bot-tag">MaDi · Versi mudah dibaca</span>
                         <h2 style="margin:0;font-size:1.06rem;font-weight:800;">${esc(r.title)}</h2>
                         <p style="margin:0;line-height:1.6;">${esc(r.intro)}</p>
                         ${r.steps
@@ -1295,7 +1295,7 @@
     });
   }
 
-  // ==================== VIEW 5: RIWAYAT AKSARA (Proposal Page 30 Bottom Right) ====================
+  // ==================== VIEW 5: RIWAYAT MADI ====================
   function renderRiwayat(root) {
     const f = state.riwayatFilter;
     const katList = Store.getKategoriSemua();
@@ -1304,7 +1304,7 @@
     root.innerHTML = `
       <section aria-labelledby="riwayat-title" class="stack-lg">
         <div>
-          <h1 id="riwayat-title" class="page-title">Riwayat Aksara</h1>
+          <h1 id="riwayat-title" class="page-title">Riwayat MaDi</h1>
           <p class="page-subtitle">Semua hasil tersimpan offline di perangkatmu</p>
         </div>
 
@@ -2081,7 +2081,7 @@
               <div class="shortcut-item"><kbd>Enter / Spasi</kbd><p>Menekan tombol yang sedang difokus</p></div>
               <div class="shortcut-item"><kbd>Ctrl+1 ... Ctrl+6</kbd><p>Beranda, Jelajahi, Hub, Bantuan, Riwayat, Profil</p></div>
               <div class="shortcut-item"><kbd>Ctrl+N</kbd><p>Tambah pengumuman baru</p></div>
-              <div class="shortcut-item"><kbd>Ctrl+F</kbd><p>Cari di Riwayat Aksara</p></div>
+              <div class="shortcut-item"><kbd>Ctrl+F</kbd><p>Cari di Riwayat MaDi</p></div>
               <div class="shortcut-item"><kbd>Esc</kbd><p>Tutup modal atau kembali</p></div>
             </div>
           </div>
@@ -2124,7 +2124,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `aksara-madi-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `madi-cadangan-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
       });
@@ -2195,8 +2195,8 @@
         `
         <div class="modal-panel narrow splash-panel">
           <div style="width:92px;height:92px;margin:0 auto 14px;">${logoSvg(false)}</div>
-          <h2 id="modal-title" style="margin:0;font-size:2rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;">Aksara</h2>
-          <p style="margin:8px 0 28px;color:rgba(255,255,255,0.9);font-size:0.96rem;">Asisten Informasi Kampus Ramah Aksesibilitas untuk Mahasiswa Disabilitas</p>
+          <h2 id="modal-title" style="margin:0;font-size:2rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;">MaDi</h2>
+          <p style="margin:8px 0 28px;color:rgba(255,255,255,0.9);font-size:0.96rem;">Mahasiswa Disabilitas · Info Kampus Ramah Aksesibilitas</p>
           <button type="button" class="btn btn-full" id="ob-splash-next" style="background:#FFFFFF;color:#1B4EF5;">
             Lanjutkan
           </button>
@@ -2408,7 +2408,7 @@
         <div class="btn-row" style="margin-top:20px;justify-content:space-between;">
           <button type="button" class="btn btn-outline" id="ob-step-prev">${icon('kembali', 17)} Kembali</button>
           <button type="button" class="btn btn-primary" id="ob-step-next">
-            ${stepNum === 5 ? `${icon('cek', 17)} Mulai Pakai Aksara` : 'Berikutnya'}
+            ${stepNum === 5 ? `${icon('cek', 17)} Mulai Pakai MaDi` : 'Berikutnya'}
           </button>
         </div>
       </div>`,

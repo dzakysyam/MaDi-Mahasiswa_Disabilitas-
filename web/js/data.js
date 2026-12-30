@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AKSARA / MaDi Data Definitions & Initial Samples (Zero Em-Dashes)
+   MaDi Data Definitions & Initial Samples (Zero Em-Dashes)
    Matches Proposal STACK 2026 Appendix 7 + MaDi DataAwal.java
    ========================================================================== */
 
@@ -12,11 +12,11 @@ window.MaDiData = (function () {
   ];
 
   const ASAL_LIST = [
-    { id: 'INSTAGRAM', label: 'AksaScan · Foto poster', singkat: 'Foto poster' },
-    { id: 'PDF', label: 'AksaDocs · Dokumen PDF', singkat: 'Dokumen PDF' },
-    { id: 'WHATSAPP', label: 'AksaTeks · Pesan WhatsApp', singkat: 'WhatsApp' },
-    { id: 'TEKS', label: 'AksaTeks · Teks tempelan', singkat: 'Teks tempelan' },
-    { id: 'AUDIO_VIDEO', label: 'AksaView · Video & suara', singkat: 'Video & suara' },
+    { id: 'INSTAGRAM', label: 'MaDiScan · Foto poster', singkat: 'Foto poster' },
+    { id: 'PDF', label: 'MaDiDocs · Dokumen PDF', singkat: 'Dokumen PDF' },
+    { id: 'WHATSAPP', label: 'MaDiTeks · Pesan WhatsApp', singkat: 'WhatsApp' },
+    { id: 'TEKS', label: 'MaDiTeks · Teks tempelan', singkat: 'Teks tempelan' },
+    { id: 'AUDIO_VIDEO', label: 'MaDiView · Video & suara', singkat: 'Video & suara' },
     { id: 'LAINNYA', label: 'Lainnya', singkat: 'Lainnya' }
   ];
 
@@ -65,7 +65,7 @@ window.MaDiData = (function () {
       warna: 'MERAH',
       judul: 'Panduan mengisi KRS',
       ringkas: 'Siapkan jadwal dan konsultasi dosen sebelum kirim KRS',
-      durasi: 'Panduan AKSARA · 3 menit',
+      durasi: 'Panduan MaDi · 3 menit',
       langkah: [
         { judul: '1. Siapkan informasi', isi: 'Buka jadwal kuliah di portal dan pastikan UKT lunas' },
         { judul: '2. Diskusikan pilihanmu', isi: 'Hubungi dosen wali dan sampaikan kebutuhan aksesmu' },
@@ -79,7 +79,7 @@ window.MaDiData = (function () {
       warna: 'BIRU',
       judul: 'Panduan bayar UKT dan keringanan',
       ringkas: 'Cara bayar UKT via Virtual Account dan ajukan keringanan',
-      durasi: 'Panduan AKSARA · 2 menit',
+      durasi: 'Panduan MaDi · 2 menit',
       langkah: [
         { judul: '1. Cek tagihan di portal', isi: 'Catat nomor Virtual Account dan nominal tagihan' },
         { judul: '2. Bayar sebelum tenggat', isi: 'Bayar lewat bank rekanan lalu simpan bukti transfer' },
@@ -93,11 +93,11 @@ window.MaDiData = (function () {
       warna: 'HIJAU',
       judul: 'Mengenal layanan ULD',
       ringkas: 'Hak akomodasi layak mahasiswa disabilitas (UU No 8/2016)',
-      durasi: 'Panduan AKSARA · 3 menit',
+      durasi: 'Panduan MaDi · 3 menit',
       langkah: [
         { judul: '1. Hak akses informasi', isi: 'Berhak dapat teks ramah pembaca layar dan transkrip suara' },
         { judul: '2. Sampaikan sejak awal', isi: 'Info kebutuhan materi atau ujian di awal semester' },
-        { judul: '3. Jika belum ada ULD', isi: 'Hubungi kemahasiswaan atau rapikan info pakai Aksara' }
+        { judul: '3. Jika belum ada ULD', isi: 'Hubungi kemahasiswaan atau rapikan info pakai MaDi' }
       ],
       kontak: 'Layanan Kemahasiswaan dan Inklusi, inklusi@kampus.example'
     },
@@ -107,7 +107,7 @@ window.MaDiData = (function () {
       warna: 'ORANYE',
       judul: 'Persiapan berkas beasiswa',
       ringkas: 'Berkas utama yang sering diminta pada pendaftaran beasiswa',
-      durasi: 'Panduan AKSARA · 2 menit',
+      durasi: 'Panduan MaDi · 2 menit',
       langkah: [
         { judul: '1. Cek status aktif', isi: 'Siapkan KTM dan status mahasiswa aktif terbaru' },
         { judul: '2. Siapkan nilai', isi: 'Unduh transkrip nilai dan surat pernyataan resmi' },

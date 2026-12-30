@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AKSARA / MaDi Crisp Vector Icons, Ribbon Logo & Illustrations
+   MaDi Crisp Vector Icons, Ribbon M Logo & Illustrations
    - Unique SVG gradient IDs per instance (prevents hidden-SVG gradient loss)
    - Zero emoji clutter: pure vector avatars, flame icons, and UI illustrations
    ========================================================================== */
@@ -7,45 +7,42 @@
 window.MaDiIcons = (function () {
   let uid = 0;
 
-  /** Exact Aksara ribbon "A" logo from Proposal cover & Figma Appendix 7 */
+  /** Exact MaDi ribbon "M" logo (ported from Logo.java, unique gradient IDs per instance) */
   function logoSvg(withBg) {
     const id = ++uid;
     const bg = withBg
-      ? `<rect x="0" y="0" width="100" height="100" rx="26" fill="url(#akBg${id})"/>`
+      ? `<rect x="0" y="0" width="100" height="100" rx="28" fill="#407AFF"/>`
       : '';
     return `
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Aksara MaDi">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MaDi">
         <defs>
-          <linearGradient id="akBg${id}" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#3B7BFF"/>
-            <stop offset="100%" stop-color="#1B4EF5"/>
+          <linearGradient id="madiWL${id}" x1="0" y1="24" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FCFCFD"/>
+            <stop offset="100%" stop-color="#B9BEFF"/>
           </linearGradient>
-          <linearGradient id="akLegL${id}" x1="24" y1="80" x2="52" y2="20" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#B9CCFF"/>
-            <stop offset="100%" stop-color="#FFFFFF"/>
+          <linearGradient id="madiMW${id}" x1="50" y1="58" x2="67" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B9BEFF"/>
+            <stop offset="100%" stop-color="#FCFCFD"/>
           </linearGradient>
-          <linearGradient id="akLegR${id}" x1="48" y1="20" x2="78" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="100%" stop-color="#DCE6FF"/>
-          </linearGradient>
-          <linearGradient id="akBar${id}" x1="30" y1="62" x2="70" y2="62" gradientUnits="userSpaceOnUse">
+          <linearGradient id="madiOR${id}" x1="33" y1="24" x2="50" y2="58" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#FFB020"/>
             <stop offset="100%" stop-color="#FF6A00"/>
           </linearGradient>
         </defs>
         ${bg}
-        <!-- Subtle shadow behind ribbon -->
-        <g transform="translate(1.5 2.5)" stroke="#102CA8" stroke-opacity="0.35" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <line x1="26" y1="78" x2="50" y2="23"/>
-          <line x1="50" y1="23" x2="74" y2="78"/>
+        <g transform="translate(1.6 2.2)" stroke="#3346D9" stroke-opacity="0.43" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <line x1="23" y1="80" x2="33" y2="24"/>
+          <line x1="33" y1="24" x2="50" y2="58"/>
+          <line x1="50" y1="58" x2="67" y2="24"/>
+          <line x1="67" y1="24" x2="77" y2="80"/>
         </g>
-        <!-- Ribbon legs -->
-        <line x1="26" y1="78" x2="50" y2="23" stroke="url(#akLegL${id})" stroke-width="15" stroke-linecap="round"/>
-        <line x1="50" y1="23" x2="74" y2="78" stroke="url(#akLegR${id})" stroke-width="15" stroke-linecap="round"/>
-        <!-- Iconic orange horizontal crossbar -->
-        <line x1="31" y1="60" x2="69" y2="60" stroke="url(#akBar${id})" stroke-width="13.5" stroke-linecap="round"/>
-        <!-- Subtle top highlight -->
-        <circle cx="50" cy="23" r="3.2" fill="#FFFFFF" fill-opacity="0.85"/>
+        <g stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <line x1="23" y1="80" x2="33" y2="24" stroke="url(#madiWL${id})"/>
+          <line x1="67" y1="24" x2="77" y2="80" stroke="url(#madiWL${id})"/>
+          <line x1="50" y1="58" x2="67" y2="24" stroke="url(#madiMW${id})"/>
+          <line x1="33" y1="24" x2="50" y2="58" stroke="url(#madiOR${id})"/>
+        </g>
+        <line x1="64.5" y1="25" x2="62.5" y2="33" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
   }
 

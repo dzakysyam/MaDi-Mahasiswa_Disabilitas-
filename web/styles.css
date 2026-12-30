@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AKSARA / MaDi: Proposal Appendix 7 Faithful Responsive Design System
+   MaDi: Responsive Accessible Design System
    Matches Figma High-Fidelity Mockups (Pages 26-28 of Proposal STACK 2026)
    Full WCAG 2.2 AA Accessibility Matrix: 3 Modes x 3 Contrasts x 3 Sizes x 3 Motions
    ========================================================================== */
@@ -49,7 +49,7 @@
   --danger-hover: #B42318;
   --on-danger: #FFFFFF;
 
-  /* Aksara Hub 4 Pastel Card Tints (exact match to Page 29 Figma Hub) */
+  /* MaDi Hub 4 Pastel Card Tints */
   --hub-scan-bg: #EEF4FF;
   --hub-scan-border: #D1E1FF;
   --hub-scan-fg: #1B4EF5;
@@ -770,7 +770,7 @@ html[data-kontras="TINGGI"] .chip { border-color: var(--border); }
 .quick-cat-name { font-weight: 800; font-size: 0.92rem; color: var(--text); display: block; }
 .quick-cat-desc { font-size: 0.78rem; color: var(--muted); display: block; }
 
-/* ==================== AKSARA HUB 2x2 PASTEL CARDS (Page 29 Hub) ==================== */
+/* ==================== MADI HUB 2x2 PASTEL CARDS ==================== */
 .hub-tool-card {
   border-radius: 20px; padding: 18px;
   text-align: left;
@@ -799,7 +799,7 @@ html[data-kontras="TINGGI"] .chip { border-color: var(--border); }
 .hub-tool-desc { margin: 0; font-size: 0.86rem; color: var(--muted); flex: 1; }
 .hub-tool-cta { font-size: 0.86rem; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
 
-/* ==================== HISTORY CARD (Exact Match to Page 30 Riwayat Aksara) ==================== */
+/* ==================== HISTORY CARD ==================== */
 .history-card {
   background: var(--card);
   border: var(--card-border-w) solid var(--border);
@@ -1030,7 +1030,7 @@ mark.source-highlight {
   flex: 1; border: none; background: transparent; min-height: 42px; outline: none;
 }
 
-/* ==================== SCANNER FRAME (Page 29 AksaScan) ==================== */
+/* ==================== SCANNER FRAME ==================== */
 .scanner-dark-box {
   background: #1B2432; color: #FFFFFF;
   border-radius: 22px; padding: 22px 18px;

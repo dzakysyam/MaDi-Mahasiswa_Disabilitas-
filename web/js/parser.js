@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AKSARA / MaDi Notice Parser, Source Check, Ask Sender, Help Chat & Gemini
+   MaDi Notice Parser, Source Check, Ask Sender, Help Chat & Gemini
    ========================================================================== */
 
 window.MaDiParser = (function () {
@@ -192,8 +192,8 @@ window.MaDiParser = (function () {
         steps.push({ judul: 'Tips membaca', isi: 'Penjelasan istilah muncul otomatis saat Easy Read aktif' });
       } else {
         title = 'Belum ada di pengumuman tersimpan';
-        intro = 'Aksara tidak menebak tanpa sumber, unggah dulu lewat Aksara Hub';
-        steps.push({ judul: '1. Unggah pengumuman', isi: 'Buka Aksara Hub lalu pilih Scan, Docs, Teks, atau View' });
+        intro = 'MaDi tidak menebak tanpa sumber, unggah dulu lewat MaDi Hub';
+        steps.push({ judul: '1. Unggah pengumuman', isi: 'Buka MaDi Hub lalu pilih Scan, Docs, Teks, atau View' });
         steps.push({ judul: '2. Buka Panduan', isi: 'Lihat panduan KRS, UKT, beasiswa, dan ULD di Jelajahi' });
       }
     }
@@ -205,7 +205,7 @@ window.MaDiParser = (function () {
     const apiKey = window.MaDiStorage.getGeminiKey();
     if (!apiKey) return null;
 
-    const prompt = `Kamu adalah asisten aksesibilitas AKSARA untuk mahasiswa disabilitas di Indonesia.
+    const prompt = `Kamu adalah asisten aksesibilitas MaDi untuk mahasiswa disabilitas di Indonesia.
 Ubah pengumuman kampus berikut menjadi JSON terstruktur dengan TEPAT enam kolom: TUJUAN, KELAYAKAN, PERSYARATAN, LANGKAH, KONTAK, TANGGAL.
 ATURAN KETAT:
 1. Jangan mengarang atau menebak detail yang tidak ada. Jika tidak ada di sumber, isi "isi": "" dan "kutipanSumber": "".
