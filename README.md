@@ -1,7 +1,7 @@
 # MaDi (Mahasiswa Disabilitas)
 
 **Pengelola Pengumuman Kampus Ramah Aksesibilitas Berbasis Java Swing**
-Proyek Praktikum Rekayasa Perangkat Lunak 2 — Muhammad Dzaky Syamhaidar (Informatika, Universitas Gunadarma, 4IA02).
+Proyek Praktikum Rekayasa Perangkat Lunak 2  Muhammad Dzaky Syamhaidar (Informatika, Universitas Gunadarma, 4IA02).
 
 MaDi adalah aplikasi desktop untuk menyimpan pengumuman kampus dalam bentuk kartu yang jelas: tujuan, kelayakan,
 persyaratan, langkah, kontak, dan tanggal. Bagian yang tidak ada di pengumuman ditandai **"Tidak disebutkan"** (tanpa
