@@ -513,46 +513,108 @@ html[data-kontras="TINGGI"] .nav-item-hub {
   font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
 }
 
-/* Mobile Solid Royal Blue Bottom Nav (with iOS home-indicator safe-area) */
+/* Mobile Floating Royal-Blue Capsule Dock (exact match to Proposal Page 29) */
 .bottom-nav {
   display: none;
-  position: fixed; bottom: 0; left: 0; right: 0;
-  min-height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
-  padding: 4px calc(8px + env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) calc(8px + env(safe-area-inset-left, 0px));
-  background: var(--bottom-nav-bg);
-  border-top: var(--card-border-w) solid transparent;
-  border-radius: 22px 22px 0 0;
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left, 14px));
+  right: max(14px, env(safe-area-inset-right, 14px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: 520px;
+  margin: 0 auto;
+  height: 68px;
+  padding: 0 10px;
+  background: linear-gradient(180deg, #2558FF 0%, #1B4EF5 100%);
+  border: var(--card-border-w) solid rgba(255, 255, 255, 0.16);
+  border-radius: 34px;
   z-index: 400;
-  align-items: center; justify-content: space-around;
-  box-shadow: 0 -6px 22px rgba(27, 78, 245, 0.22);
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 30px rgba(27, 78, 245, 0.34), 0 3px 10px rgba(15, 23, 42, 0.12);
 }
-html[data-mode="GELAP"] .bottom-nav,
-html[data-kontras="TINGGI"] .bottom-nav { border-top-color: var(--border); box-shadow: none; }
+html[data-mode="GELAP"] .bottom-nav {
+  background: #131B2E;
+  border-color: var(--border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+html[data-kontras="TINGGI"] .bottom-nav {
+  background: var(--bottom-nav-bg);
+  border: 2px solid var(--border);
+  box-shadow: none;
+}
 
 .bottom-nav-item {
-  flex: 1; min-height: 54px; border: none; background: transparent;
-  color: var(--bottom-nav-fg);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; font-size: 0.72rem; font-weight: 600; border-radius: 14px; padding: 6px 4px;
+  flex: 1;
+  min-height: 52px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 22px;
+  padding: 6px 4px;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
-.bottom-nav-item.active { color: var(--bottom-nav-active-fg); font-weight: 800; }
-.bottom-nav-item.active .nav-icon { background: var(--bottom-nav-active-bg); border-radius: 10px; width: 38px; height: 26px; }
+.bottom-nav-item .nav-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 10px;
+}
+.bottom-nav-item.active {
+  color: var(--bottom-nav-active-fg);
+  font-weight: 800;
+  background: var(--bottom-nav-active-bg);
+}
+.bottom-nav-item.active .nav-icon {
+  background: transparent;
+}
+.bottom-nav-item:active {
+  transform: scale(0.95);
+}
 
 .bottom-nav-fab {
-  flex: 1; border: none; background: transparent;
-  display: flex; align-items: center; justify-content: center;
-  margin-top: -28px; min-height: 64px;
+  flex: 0 0 68px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -32px;
+  min-height: 68px;
+  padding: 0;
 }
 .fab-circle {
-  width: 58px; height: 58px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--orange-light) 0%, var(--orange) 100%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFA024 0%, #FF6A00 100%);
   color: #FFFFFF;
-  display: flex; align-items: center; justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 4px solid var(--bg);
-  box-shadow: 0 6px 18px rgba(255, 106, 0, 0.42);
+  box-shadow: 0 8px 20px rgba(255, 106, 0, 0.45);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
-html[data-kontras="TINGGI"] .fab-circle { background: var(--primary); color: var(--on-primary); border-color: var(--border); box-shadow: none; }
-.fab-circle svg { width: 28px; height: 28px; }
+.bottom-nav-fab:hover .fab-circle {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 106, 0, 0.52);
+}
+.bottom-nav-fab:active .fab-circle {
+  transform: scale(0.94);
+}
+html[data-kontras="TINGGI"] .fab-circle {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--border);
+  box-shadow: none;
+}
+.fab-circle svg { width: 28px; height: 28px; stroke-width: 2.6; }
 
 /* FULL-WIDTH Desktop Main Viewport */
 .main-content {
@@ -1013,10 +1075,10 @@ mark.source-highlight { background: #FFD3A3; color: #0F172A; padding: 2px 5px; b
   .main-content {
     padding: calc(var(--mobile-header-h) + env(safe-area-inset-top, 0px) + 18px)
       calc(16px + env(safe-area-inset-right, 0px))
-      calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 34px)
+      calc(104px + env(safe-area-inset-bottom, 0px))
       calc(16px + env(safe-area-inset-left, 0px));
   }
-  .toast-container { bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 14px); right: 14px; left: 14px; max-width: none; }
+  .toast-container { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); right: 14px; left: 14px; max-width: none; }
   .tts-bar { top: calc(var(--mobile-header-h) + env(safe-area-inset-top, 0px) + 8px); left: 12px; right: 12px; border-radius: 16px; }
 }
 
